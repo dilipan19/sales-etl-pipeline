@@ -1,6 +1,6 @@
 DB_CONFIG = {
     "host": "localhost",
-    "user": "root",
-    "password": "yourpassword",
+    "user": "root",           
+    "password": "dilipan19", 
     "database": "salesdb"
 }

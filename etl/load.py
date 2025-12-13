@@ -18,11 +18,27 @@ def load_to_mysql(df, table_name="sales_data"):
         )
     """)
 
-    for _, row in df.iterrows():
-        cursor.execute(f"""
-            INSERT INTO {table_name}
-            VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
-        """, tuple(row))
+
+
+    data_to_insert = [tuple(row) for _, row in df.iterrows()]
+    
+    batch_size = 5000
+    try:
+        for i in range(0, len(data_to_insert), batch_size):
+            batch = data_to_insert[i:i + batch_size]
+            cursor.executemany(f"""
+                INSERT INTO {table_name}
+                (order_id, customer_id, product, quantity, price, order_date, region, total_amount)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            """, batch)
+            print(f"Inserted batch {i//batch_size + 1}: {len(batch)} rows.")
+            conn.commit() # Commit each batch
+            
+        print(f"Successfully inserted {len(data_to_insert)} rows.")
+    except mysql.connector.Error as err:
+        print(f"Error: {err}")
+        conn.rollback()
+        raise
 
     conn.commit()
     cursor.close()

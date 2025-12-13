@@ -1,0 +1,4 @@
+order_id,customer_name,product,quantity,price,order_date
+1,John Doe,Widget,2,19.99,2025-12-01
+2,Jane Smith,Gadget,1,29.99,2025-12-02
+3,Bob Johnson,Thingamajig,5,9.99,2025-12-03

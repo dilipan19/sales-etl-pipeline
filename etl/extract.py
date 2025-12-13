@@ -1,9 +1,11 @@
 import pandas as pd
-import os
+
 
 def extract_data(file_path):
-    if not os.path.exists(file_path):
-        raise FileNotFoundError(f"{file_path} not found")
-    
-    df = pd.read_csv(file_path)
-    return df
+    try:
+        df = pd.read_csv(file_path)
+        return df
+    except FileNotFoundError:
+        raise FileNotFoundError(f"Source file not found: {file_path}")
+    except Exception as e:
+        raise Exception(f"Error extracting data: {str(e)}")
